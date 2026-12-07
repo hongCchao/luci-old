@@ -1,0 +1,23 @@
+# LuCI translation template for luci-app-nps
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
+
+msgid "Galaxy Device Code"
+msgstr ""
+
+msgid "Remote Assistance"
+msgstr ""
+
+msgid "Send the device code to customer service for assistance."
+msgstr ""
+
+msgid "Each device has a unique code."
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Copied"
+msgstr ""

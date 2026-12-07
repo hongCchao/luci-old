@@ -1,0 +1,44 @@
+<% local uci = require("luci.model.uci").cursor() %>
+<% local vkey = uci:get("nps", "@nps[0]", "vkey") or "" %>
+<% local util = require("luci.util") %>
+<div class="cbi-section nps-device-page">
+	<h3><%:Galaxy Device Code%></h3>
+	<div class="cbi-section-descr">
+		<%:Send the device code to customer service for assistance.%><br />
+		<%:Each device has a unique code.%>
+	</div>
+	<div class="nps-code-card">
+		<code id="nps-vkey" class="nps-vkey"><%=util.pcdata(vkey)%></code>
+	</div>
+	<div class="nps-copy-actions">
+		<button type="button" class="cbi-button cbi-button-apply nps-copy" onclick="npsCopyVkey()"><%:Copy%></button>
+	</div>
+</div>
+<script type="text/javascript">//<![CDATA[
+function npsCopyVkey() {
+	var value = document.getElementById('nps-vkey').textContent || '';
+	var button = document.querySelector('.nps-copy');
+	var finish = function() {
+		var old = button.textContent;
+		button.textContent = '<%:Copied%>';
+		setTimeout(function() { button.textContent = old; }, 1200);
+	};
+	if (navigator.clipboard && navigator.clipboard.writeText)
+		navigator.clipboard.writeText(value).then(finish);
+	else {
+		var input = document.createElement('textarea');
+		input.value = value; document.body.appendChild(input); input.select();
+		document.execCommand('copy'); document.body.removeChild(input); finish();
+	}
+}
+//]]></script>
+<style>
+.nps-device-page { margin: 0; }
+.nps-device-page h3 { margin: 0 0 8px; }
+.nps-code-card { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 72px; margin-top: 14px; padding: 10px 12px; box-sizing: border-box; background: #fff; border: 1px solid #ddd; border-radius: 4px; }
+.nps-vkey { color: #d92323; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: 1px; }
+.nps-copy-actions { display: flex; justify-content: center; margin-top: 12px; }
+.nps-copy { min-width: 100px; }
+.cbi-page-actions { display: none !important; }
+@media (max-width: 600px) { .nps-vkey { font-size: 24px; } .nps-code-card { min-height: 64px; } }
+</style>
